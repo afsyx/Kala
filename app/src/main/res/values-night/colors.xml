@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="window_bg">#061913</color>
+    <!-- Widget başlangıç düzeni (widget_yukleniyor): uygulama widget'ı kurana kadar; yeşil temanın paneli. -->
+    <color name="w_yukleniyor_zemin">#F513251F</color>
+    <color name="w_yukleniyor_metin">#FFE3E6E4</color>
+</resources>

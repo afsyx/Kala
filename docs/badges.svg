@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="20" viewBox="0 0 290 20" role="img" aria-label="Android 8.0+, Offline, AGPL-3.0-only">
+  <g font-family="Verdana, sans-serif" font-size="11" text-anchor="middle" fill="white">
+    <rect width="105" height="20" rx="3" fill="#286044"/>
+    <text x="52.5" y="14">Android 8.0+</text>
+    <rect x="111" width="60" height="20" rx="3" fill="#38536b"/>
+    <text x="141" y="14">Offline</text>
+    <rect x="177" width="113" height="20" rx="3" fill="#4e4879"/>
+    <text x="233.5" y="14">AGPL-3.0-only</text>
+  </g>
+</svg>

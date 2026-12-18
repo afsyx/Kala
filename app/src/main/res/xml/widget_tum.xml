@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tüm Vakitler widget'ı. Kurulum ekranı yok; 1×1'den serbest boyut. updatePeriodMillis=0: yenilemeyi
+     planlayıcı yapar (vakit geçişleri + 00:00), geri sayımı Ayar "widget_sayac"a göre uygulama (DakikaAlici) ya da sistem (Chronometer) yürütür. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="UnusedAttribute"
+    android:minWidth="250dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="40dp"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"
+    android:resizeMode="horizontal|vertical"
+    android:initialLayout="@layout/widget_yukleniyor"
+    android:description="@string/widget_tum_ad" />

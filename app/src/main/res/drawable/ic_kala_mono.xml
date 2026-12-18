@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kala temalı (<monochrome>) simge: Kristal Mozaik şeffaf kesimler (scripts/logo_uret.py üretir). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M40,38.48 L37.44,28.24 L42.6,28.98 L46.31,34.54 Z M45.41,51.44 L40.51,40.01 L47.07,35.91 L52.79,48.16 Z M44.44,28.26 L48.48,21.8 L52.47,25.79 L54.64,32.3 L48.11,33.76 Z M54.63,47.54 L48.86,35.19 L55.21,33.78 L60.98,46.13 Z M54.85,26.81 L58.6,24.56 L61.54,29.26 L62.81,34.34 L56.68,32.29 Z M63.06,46.03 L57.56,34.24 L63.31,36.15 L68.08,47.28 Z M64.24,32.09 L68.72,32.84 L71.81,39.78 L65.03,35.27 Z M72.8,42.33 L75.71,51.05 L70.52,48.08 L66.16,37.9 Z M46.55,60.47 L45.8,52.98 L53.51,49.56 L58.29,65.5 Z M54.99,49.06 L62.27,47.44 L68.47,48.99 L59.73,64.87 Z M76.13,53.09 L76.96,67.93 L60.77,66.23 L69.94,49.55 Z M76.65,69.47 L68.72,86.2 L53.9,86.2 L60.06,67.72 Z M52.51,85.44 L44.8,75.16 L46.53,62.16 L58.55,67.32 Z M30.66,57.9 L34.68,53.08 L45.13,60.32 Z M44.8,75.16 L30.91,59.53 L46.54,62.14 Z" />
+</vector>

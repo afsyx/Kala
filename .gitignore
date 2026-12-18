@@ -1,0 +1,31 @@
+# Derleme çıktıları
+build/
+out/
+dist/
+unsigned/
+*.apk
+*.aab
+*.class
+*.dex
+.gradle/
+local.properties
+
+# İmzalama anahtarları
+*.keystore
+*.jks
+
+# Geçici çalışma ve indirilen araçlar
+.work/
+tools/
+scripts/__pycache__/
+__pycache__/
+*.pyc
+
+# Editör / sistem
+.idea/
+*.iml
+.DS_Store
+data/build/
+
+# Release imza anahtarı ve şifresi (asla commit edilmez)
+keystore/

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tek kök widget düzeni (tüm tek vakit ve tüm vakitler boyutları). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools" tools:ignore="NestedWeights,DisableBaselineAlignment,Orientation"
+    android:id="@+id/w_kok" android:layout_width="match_parent" android:layout_height="match_parent">
+    <FrameLayout android:id="@+id/w_kart" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/wr_dolgu20" android:backgroundTint="#00000000" android:clipToOutline="true" tools:targetApi="31" tools:ignore="UselessParent">
+    <ImageView android:id="@+id/w_zemin" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/wr_dolgu20" android:scaleType="fitXY" android:importantForAccessibility="no" tools:ignore="ContentDescription" />
+    <ImageView android:id="@+id/w_zcizgi" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/wr_cizgi20" android:scaleType="fitXY" android:importantForAccessibility="no" tools:ignore="ContentDescription" />
+    <FrameLayout android:id="@+id/w_zdis" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone" tools:ignore="UselessParent">
+        <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="1dp" android:background="@drawable/wr_dolgu20" android:backgroundTint="#00000000" android:clipToOutline="true" tools:targetApi="31">
+            <FrameLayout android:id="@+id/w_zic" android:layout_width="match_parent" android:layout_height="match_parent" />
+        </FrameLayout>
+    </FrameLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="6dp">
+    <LinearLayout android:id="@+id/w_ust" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1.2" android:gravity="center" android:orientation="vertical">
+        <TextView android:id="@+id/w_ilce" style="@style/W" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="1dp" />
+        <TextView android:id="@+id/w_kalan" style="@style/W.M" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="0dp" />
+        <Chronometer android:id="@+id/w_kalan_sn" style="@style/W.M" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="0dp" android:countDown="true" android:visibility="gone" />
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginTop="1dp">
+        <TextView android:id="@+id/w_ad" style="@style/W.M" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <TextView android:id="@+id/w_saat" style="@style/W" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="5dp" />
+    </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/w_r0" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+    <LinearLayout android:id="@+id/w_r1" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+    <LinearLayout android:id="@+id/w_rv" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="2.4" android:orientation="vertical" />
+    </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Kala</string>
+    <string name="widget_tum_ad">Tüm Vakitler</string>
+    <string name="widget_kalan_ad">Sonraki Vakte Kalan</string>
+    <string name="alarm_kapat" translatable="false">Kapat</string>
+</resources>

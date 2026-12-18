@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kala uyarlanabilir ikon (kehribar; scripts/logo_uret.py üretir). -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/ic_kala_bg_kehribar" />
+    <foreground android:drawable="@drawable/ic_kala_fg_kehribar" />
+    <monochrome android:drawable="@drawable/ic_kala_mono" />
+</adaptive-icon>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Widget metin stilleri. W / W.M / W.S / W.E: Açık/Koyu; WS / WS.M / WS.S / WS.E: Şeffaf (+ ortak gölge).
+-->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="W">
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">none</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:paddingHorizontal">2dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:textColor">#FF22282A</item>
+    </style>
+    <style name="W.M"><item name="android:fontFamily">sans-serif-medium</item></style>
+    <style name="W.S"><item name="android:gravity">center_vertical|start</item></style>
+    <style name="W.E"><item name="android:gravity">center_vertical|end</item><item name="android:fontFamily">sans-serif-medium</item></style>
+
+    <style tools:ignore="UnusedResources" name="WS" parent="W">
+        <item name="android:shadowColor">#FF000000</item>
+        <item name="android:shadowRadius">4</item>
+        <item name="android:shadowDy">1.5</item>
+    </style>
+    <style tools:ignore="UnusedResources" name="WS.M" parent="WS"><item name="android:fontFamily">sans-serif-medium</item></style>
+    <style tools:ignore="UnusedResources" name="WS.S" parent="WS"><item name="android:gravity">center_vertical|start</item></style>
+    <style tools:ignore="UnusedResources" name="WS.E" parent="WS"><item name="android:gravity">center_vertical|end</item><item name="android:fontFamily">sans-serif-medium</item></style>
+</resources>

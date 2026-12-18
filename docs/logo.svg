@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
+  <defs>
+    <clipPath id="mask">
+      <rect width="108" height="108" rx="26" />
+    </clipPath>
+    <linearGradient id="gradient1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="108" y2="108">
+      <stop offset="0" stop-color="#2B5B4C" />
+      <stop offset="1" stop-color="#0E201A" />
+    </linearGradient>
+    <radialGradient id="gradient2" gradientUnits="userSpaceOnUse" cx="42" cy="36" r="68">
+      <stop offset="0" stop-opacity="0.34117647" stop-color="#95E3C8" />
+      <stop offset="1" stop-opacity="0.00000000" stop-color="#95E3C8" />
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#mask)">
+    <path d="M0,0 L108,0 L108,108 L0,108 Z" fill="url(#gradient1)" />
+    <path d="M0,0 L108,0 L108,108 L0,108 Z" fill="url(#gradient2)" />
+    <g transform="translate(54 54) scale(1.38 1.38) translate(-54 -54)">
+      <path d="M39,38 L36,26 L43,27 L47,33 Z" fill="#F6FFFB" stroke-opacity="0.40000000" stroke="#FFFFFF" stroke-width="0.55" stroke-linejoin="round" />
+      <path d="M45,52 L39,38 L47,33 L54,48 Z" fill="#DCF7EC" stroke-opacity="0.40000000" stroke="#FFFFFF" stroke-width="0.55" stroke-linejoin="round" />
+      <path d="M47,33 L43,27 L48,19 Z" fill="#E9FFF6" stroke-opacity="0.40000000" stroke="#FFFFFF" stroke-width="0.55" stroke-linejoin="round" />
+      <path d="M47,33 L48,19 L54,25 L56,31 Z" fill="#B0E4D0" stroke-opacity="0.40000000" stroke="#FFFFFF" stroke-width="0.55" stroke-linejoin="round" />
+      <path d="M54,48 L47,33 L56,31 L63,46 Z" fill="#7AC7AC" stroke-opacity="0.40000000" stroke="#FFFFFF" stroke-width="0.55" stroke-linejoin="round" />
+      <path d="M56,31 L54,25 L59,22 Z" fill="#DCF7EC" stroke-opacity="0.40000000" stroke="#FFFFFF" stroke-width="0.55" stroke-linejoin="round" />
+      <path d="M56,31 L59,22 L64,30 L65,34 Z" fill="#4F9E84" stroke-opacity="0.40000000" stroke="#FFFFFF" stroke-width="0.55" stroke-linejoin="round" />
+      <path d="M63,46 L56,31 L65,34 L71,48 Z" fill="#B0E4D0" stroke-opacity="0.40000000" stroke="#FFFFFF" stroke-width="0.55" stroke-linejoin="round" />
+      <path d="M65,34 L64,30 L70,31 L74,40 Z" fill="#337A64" stroke-opacity="0.40000000" stroke="#FFFFFF" stroke-width="0.55" stroke-linejoin="round" />
+      <path d="M71,48 L65,34 L74,40 L78,52 Z" fill="#4F9E84" stroke-opacity="0.40000000" stroke="#FFFFFF" stroke-width="0.55" stroke-linejoin="round" />
+      <path d="M45,52 L54,48 L60,68 L46,62 Z" fill="#CBEFE2" stroke-opacity="0.40000000" stroke="#FFFFFF" stroke-width="0.55" stroke-linejoin="round" />
+      <path d="M54,48 L63,46 L60,68 Z" fill="#61B297" stroke-opacity="0.40000000" stroke="#FFFFFF" stroke-width="0.55" stroke-linejoin="round" />
+      <path d="M63,46 L71,48 L60,68 Z" fill="#4F9E84" stroke-opacity="0.40000000" stroke="#FFFFFF" stroke-width="0.55" stroke-linejoin="round" />
+      <path d="M71,48 L78,52 L79,70 L60,68 Z" fill="#337A64" stroke-opacity="0.40000000" stroke="#FFFFFF" stroke-width="0.55" stroke-linejoin="round" />
+      <path d="M60,68 L79,70 L70,89 Z" fill="#1F5343" stroke-opacity="0.40000000" stroke="#FFFFFF" stroke-width="0.55" stroke-linejoin="round" />
+      <path d="M60,68 L70,89 L53,89 Z" fill="#337A64" stroke-opacity="0.40000000" stroke="#FFFFFF" stroke-width="0.55" stroke-linejoin="round" />
+      <path d="M60,68 L53,89 L44,77 L46,62 Z" fill="#7AC7AC" stroke-opacity="0.40000000" stroke="#FFFFFF" stroke-width="0.55" stroke-linejoin="round" />
+      <path d="M46,62 L33,53 L28,59 Z" fill="#F6FFFB" stroke-opacity="0.40000000" stroke="#FFFFFF" stroke-width="0.55" stroke-linejoin="round" />
+      <path d="M46,62 L28,59 L44,77 Z" fill="#4F9E84" stroke-opacity="0.40000000" stroke="#FFFFFF" stroke-width="0.55" stroke-linejoin="round" />
+      <path d="M45,52 L39,38 L36,26 L43,27 L48,19" fill="none" stroke-opacity="0.87843137" stroke="#FFFFFF" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M46,62 L33,53 L28,59" fill="none" stroke-opacity="0.81960784" stroke="#FFFFFF" stroke-width="0.85" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M54,48 L47,33 L43,27" fill="none" stroke-opacity="0.27843137" stroke="#0A1412" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M63,46 L56,31 L54,25" fill="none" stroke-opacity="0.27843137" stroke="#0A1412" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M71,48 L65,34 L64,30" fill="none" stroke-opacity="0.27843137" stroke="#0A1412" stroke-width="0.95" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M39,38 L47,33 L56,31 L65,34 L74,40" fill="none" stroke-opacity="0.61960784" stroke="#FFFFFF" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" />
+    </g>
+  </g>
+</svg>

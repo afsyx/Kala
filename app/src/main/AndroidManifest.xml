@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Uygulama izinleri. INTERNET / ACCESS_NETWORK_STATE bilinçli olarak YOK.
+         ACCESS_BACKGROUND_LOCATION: yalnız Ayarlar'da "Konuma göre kullan" açılınca
+         istenir; ilk açılışta hiçbir izin istenmez. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Ses türü "Alarm": AlarmServisi sesi seçilen alarm süresince çalar (ön plan servisi, tür
+         mediaPlayback) ve çalarken cihazı uyanık tutar (WAKE_LOCK). Gösterim "Tam ekran": kilitliyken tam ekran sayfa
+         (AlarmEkrani, USE_FULL_SCREEN_INTENT). VIBRATE: Ses türü "Titreşim" ve titreşim modunda "Ses". -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- Konum donanımı zorunlu değil: konum yoksa il/ilçe elle seçilir. -->
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+    <uses-feature android:name="android.hardware.location.network" android:required="false" />
+
+    <application
+        android:name=".KalaUygulama"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher_yesil"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:localeConfig="@xml/locales_config"
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="false"
+        android:enableOnBackInvokedCallback="true"
+        tools:targetApi="33">
+
+        <!-- WebView: kullanım ölçümü ve Güvenli Tarama (ağ gerektirir) kapalı. -->
+        <meta-data
+            android:name="android.webkit.WebView.MetricsOptOut"
+            android:value="true" />
+        <meta-data
+            android:name="android.webkit.WebView.EnableSafeBrowsing"
+            android:value="false" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 6 hazır renk için tema uyumlu launcher ikonları. IkonDegistirici.uygula bunları onStop'ta yönetir. -->
+        <activity-alias
+            android:name=".IconYesil"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_yesil"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".IconMavi"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_mavi"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".IconMor"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_mor"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".IconBordo"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_bordo"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".IconKehribar"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_kehribar"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".IconAntrasit"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_antrasit"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <!-- Tam ekran uyarı sayfası (kilit ekranı üstünde; son uygulamalarda görünmez, ayrı görev). -->
+        <activity
+            android:name=".AlarmEkrani"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleInstance"
+            android:taskAffinity="io.github.afsyx.kala.alarm"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            tools:targetApi="27" />
+
+        <!-- Ses türü Alarm iken sesi çalan ön plan servisi (yalnız alarm anında, en çok 1 dk; dışa kapalı). -->
+        <service
+            android:name=".AlarmServisi"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <!-- Planlayıcının tek alarmı (yalnız AlarmManager'dan; dışa kapalı). -->
+        <receiver
+            android:name=".OlayAlici"
+            android:exported="false" />
+
+        <!-- Widget geri sayımının dakikalık yenilemesi (uyandırmasız alarm; dışa kapalı). -->
+        <receiver
+            android:name=".DakikaAlici"
+            android:exported="false" />
+
+        <!-- Konuma göre kullanım: LocationManager'ın PendingIntent ile seyrek konum teslimi (dışa kapalı). -->
+        <receiver
+            android:name=".KonumAlici"
+            android:exported="false" />
+
+        <!-- Sistem olayları → yeniden planla. Sistem yayınları için exported gerekir. -->
+        <receiver
+            android:name=".SistemAlici"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- İki widget. android:configure YOK: eklendiği anda aktif ilçeyle çalışır. -->
+        <receiver
+            android:name=".TumVakitlerWidget"
+            android:exported="true"
+            android:label="@string/widget_tum_ad">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_tum" />
+        </receiver>
+        <receiver
+            android:name=".KalanWidget"
+            android:exported="true"
+            android:label="@string/widget_kalan_ad">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_kalan" />
+        </receiver>
+    </application>
+</manifest>

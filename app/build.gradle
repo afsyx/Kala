@@ -1,0 +1,196 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    // Java paket adı ve R sınıfı. applicationId'den bağımsız tutulur.
+    namespace = 'org.ezancr.app'
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = project.property('ezan.applicationId')
+        minSdk = 26
+        targetSdk = 36
+        versionCode = 31
+        versionName = '1.0'
+        def istDosya = file('src/main/assets/veri/istisnalar.csv')
+        def istVar = istDosya.exists() && istDosya.readLines('UTF-8').count { it.trim() && !it.startsWith('district_id') } > 0
+        buildConfigField 'boolean', 'ISTISNA_VAR', String.valueOf(istVar)
+    }
+
+    // Release imzası: keystore/release.properties (git dışı). Dosya yoksa release imzasız çıkar.
+    def imzaDosyasi = rootProject.file('keystore/release.properties')
+    if (imzaDosyasi.exists()) {
+        def imza = new Properties()
+        imzaDosyasi.withInputStream { imza.load(it) }
+        signingConfigs {
+            release {
+                storeFile = rootProject.file('keystore/' + imza['storeFile'])
+                storePassword = imza['storePassword']
+                keyAlias = imza['keyAlias']
+                keyPassword = imza['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            if (imzaDosyasi.exists()) signingConfig = signingConfigs.release
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles 'proguard-rules.pro'
+            // Yerel git commit kimliği APK'ya gömülmesin.
+            vcsInfo.include = false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        if (name.contains('Release')) options.compilerArgs += ['-g:none']
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    androidResources {
+        noCompress += 'lz'
+    }
+
+    packaging {
+        resources {
+            excludes += ['META-INF/**', 'kotlin/**', 'DebugProbesKt.bin']
+        }
+    }
+
+    dependenciesInfo {
+        // APK'ya Google'a özel şifreli bağımlılık bloğu eklenmesin.
+        includeInApk = false
+        includeInBundle = false
+    }
+}
+
+dependencies {
+    // Bilinçli olarak boş: harici kütüphane yok.
+}
+
+// ---- Çekirdek (org.ezancr.app.core) testleri: saf JVM, sıfır bağımlılık -------------------------------------
+// Kullanım: ./gradlew coreTest   (yalnız adında X geçen testler: ./gradlew coreTest --args=X)
+// Çekirdek, boş sınıf yoluyla derlenir: android.* import'u olursa derleme başarısız olur.
+def coreTestCompile = tasks.register('compileCoreTest', JavaCompile) {
+    description = 'Çekirdeği ve testlerini Android SDK olmadan derler.'
+    source = fileTree('src/main/java') { include 'org/ezancr/app/core/**' } + fileTree('src/coreTest/java')
+    classpath = files()
+    destinationDirectory = layout.buildDirectory.dir('coreTest/classes')
+    options.release = 17
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xlint:all', '-Werror']
+}
+tasks.register('coreTest', JavaExec) {
+    group = 'verification'
+    description = 'Çekirdek testlerini çalıştırır; başarısızlıkta sıfırdan farklı kodla çıkar.'
+    dependsOn coreTestCompile
+    classpath = files(coreTestCompile.flatMap { it.destinationDirectory })
+    mainClass = 'org.ezancr.app.core.TestCalistirici'
+    jvmArgs '-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8'
+}
+
+// ---- Şeffaf widget düzenleri -------------------------------------------------------------------------------------
+// RemoteViews'ta metin gölgesi çalışma anında verilemez (setShadowLayer @RemotableViewMethod değil). Bu yüzden her
+// res/layout/widget_*.xml için gölgeli stilleri (WS.*) kullanan bir "_s" kopyası derlemede üretilir.
+abstract class SeffafDuzenler extends DefaultTask {
+    @InputFiles @PathSensitive(PathSensitivity.NAME_ONLY)
+    abstract ConfigurableFileCollection getKaynak()
+
+    @OutputDirectory
+    abstract DirectoryProperty getCikti()
+
+    @TaskAction
+    void uret() {
+        def dizin = new File(cikti.get().asFile, 'layout')
+        dizin.deleteDir()
+        dizin.mkdirs()
+        kaynak.files.each { File f ->
+            def metin = f.getText('UTF-8').replace('@style/W.', '@style/WS.').replace('@style/W"', '@style/WS"')
+            new File(dizin, f.name.replace('.xml', '_s.xml')).setText(metin, 'UTF-8')
+        }
+    }
+}
+def widgetSeffaf = tasks.register('widgetSeffafDuzenleri', SeffafDuzenler) {
+    kaynak.from(fileTree('src/main/res/layout') { include 'widget_*.xml'; exclude 'widget_yukleniyor.xml' })
+    cikti.set(layout.buildDirectory.dir('generated/widgetSeffaf'))
+}
+// ---- Lisans metni -------------------------------------------------------------------------------------------------
+// Ayarlar → Hakkında → Lisans alt sayfası tam metni gösterir: depodaki LICENSE derlemede assets/lisans.txt olur.
+abstract class LisansVarligi extends DefaultTask {
+    @InputFile @PathSensitive(PathSensitivity.NONE)
+    abstract RegularFileProperty getKaynak()
+
+    @OutputDirectory
+    abstract DirectoryProperty getCikti()
+
+    @TaskAction
+    void uret() {
+        def dizin = cikti.get().asFile
+        dizin.deleteDir()
+        dizin.mkdirs()
+        new File(dizin, 'lisans.txt').setText(kaynak.get().asFile.getText('UTF-8'), 'UTF-8')
+    }
+}
+def lisans = tasks.register('lisansVarligi', LisansVarligi) {
+    kaynak.set(rootProject.file('LICENSE'))
+    cikti.set(layout.buildDirectory.dir('generated/lisans'))
+}
+abstract class PaketleVarliklar extends DefaultTask {
+    @InputFiles @PathSensitive(PathSensitivity.RELATIVE)
+    abstract ConfigurableFileCollection getGirdiler()
+
+    @Input
+    abstract Property<String> getKokDizin()
+
+    @OutputDirectory
+    abstract DirectoryProperty getCikti()
+
+    @javax.inject.Inject
+    abstract ExecOperations getExecOps()
+
+    @TaskAction
+    void calistir() {
+        def d = cikti.get().asFile
+        d.deleteDir()
+        d.mkdirs()
+        def kok = kokDizin.get()
+        execOps.exec {
+            commandLine 'python3', new File(kok, 'scripts/paketle.py').absolutePath, kok, new File(d, 'p.lz').absolutePath
+        }
+    }
+}
+def paketle = tasks.register('paketleVarliklar', PaketleVarliklar) {
+    girdiler.from(fileTree('src/main/assets'), rootProject.file('LICENSE'), rootProject.file('scripts/paketle.py'))
+    kokDizin.set(rootProject.projectDir.absolutePath)
+    cikti.set(layout.buildDirectory.dir('generated/paket'))
+}
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        variant.sources.res?.addGeneratedSourceDirectory(widgetSeffaf) { it.cikti }
+        if (variant.name == 'release') {
+            variant.sources.assets?.addGeneratedSourceDirectory(paketle) { it.cikti }
+        } else {
+            variant.sources.assets?.addGeneratedSourceDirectory(lisans) { it.cikti }
+        }
+    }
+}
+tasks.configureEach { t ->
+    if (t.name == 'mergeReleaseAssets') {
+        t.dependsOn(paketle)
+        t.doLast {
+            t.outputDir.get().asFile.eachFileRecurse { f ->
+                if (f.isFile() && f.name != 'p.lz') f.delete()
+            }
+        }
+    }
+}
